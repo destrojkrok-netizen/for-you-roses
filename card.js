@@ -55,7 +55,20 @@ function draw(t){
  }
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const music=el('music'),sound=el('sound');
+let enabled=true,active=false;
+function toggle(on){
+ enabled=on;
+ sound.setAttribute('aria-pressed',String(on));
+ sound.title=on?'Выключить музыку':'Включить музыку';
+ music.muted=!on;
+ if(on&&active&&music.paused&&!music.ended)music.play().catch(()=>toggle(false));
+}
+sound.onclick=()=>toggle(!enabled);
+toggle(true);
 btn.onclick=async()=>{
+ active=true;music.currentTime=0;
+ music.play().catch(()=>toggle(false));
  btn.disabled=true;cover.classList.add('opened');
  await wait(1800);msg.textContent='Спасибо, что со мной ❤️';await wait(2350);
  if(!await ready){again.hidden=false;again.textContent='Загрузить ещё раз';again.onclick=()=>location.reload();return}
@@ -69,6 +82,7 @@ btn.onclick=async()=>{
  requestAnimationFrame(tick)
 };
 again.onclick=()=>{
+ active=false;music.pause();music.currentTime=0;
  again.hidden=true;cover.hidden=false;cover.classList.remove('opened');btn.disabled=false;msg.textContent='';
  c.clearRect(0,0,720,1280);cover.style.opacity=1;btn.focus()
 };

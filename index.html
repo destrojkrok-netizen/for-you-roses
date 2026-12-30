@@ -33,6 +33,9 @@ button{cursor:pointer;color:inherit;border:none;background:none;touch-action:man
 canvas{display:block;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);height:auto}
 #again{position:fixed;bottom:max(4vh,env(safe-area-inset-bottom));font:16px Georgia;color:#efc1ae;padding:12px 20px}
 [hidden]{display:none!important}
+#sound{position:fixed;top:max(10px,env(safe-area-inset-top));right:10px;width:44px;height:44px;border-radius:50%;background:#1d0912bb;color:#f4cba9;display:grid;place-items:center}
+#sound svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#sound[aria-pressed=true] .off,#sound[aria-pressed=false] .on{display:none}
 </style></head>
 <body>
 <canvas width="1080" height="1920" aria-label="Букет красных роз"></canvas>
@@ -52,5 +55,7 @@ canvas{display:block;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);height:a
 </button></section>
 <button id="again" hidden>↻ Ещё раз</button>
 <div id="status" aria-live="polite" style="position:absolute;clip-path:inset(100%)"></div>
-<script src="layout.js?v=2"></script><script src="card.js"></script>
+<audio id="music" preload="auto" src="ambient.mp3"></audio>
+<button id="sound" aria-label="Музыка" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M16 9q3 3 0 6M19 6q6 6 0 12"/><path class="off" d="M16 10l5 5m0-5-5 5"/></svg></button>
+<script src="layout.js?v=2"></script><script src="card.js?v=3"></script>
 </body></html>
