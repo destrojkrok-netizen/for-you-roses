@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#000000">
+<title>Для тебя ❤️</title>
+<style>
+body{margin:0;background:#000;display:grid;place-items:center;height:100vh;height:100dvh;color:white}
+video{display:block;width:100%;height:100vh;height:100dvh;object-fit:contain;cursor:pointer}
+button{position:absolute;background:#260910;border:1px solid #c24f67;color:#fff4f3;cursor:pointer;font:18px system-ui;border-radius:3em;padding:.9em 1.6em}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+</style>
+</head>
+<body>
+<video muted autoplay playsinline controls preload="auto" aria-label="Конверт с запиской и букет роз" src="roses.mp4"></video>
+<button hidden>Смотреть ❤️</button>
+<script>
+const v=document.querySelector('video'), b=document.querySelector('button');
+v.controls=false;
+function play(){v.play().catch(()=>{b.hidden=false;v.controls=true})}
+v.onplaying=()=>{b.hidden=true;v.controls=false};
+v.onpause=()=>{b.textContent=v.ended?'Ещё раз ❤️':'Продолжить ❤️';b.hidden=false};
+v.onended=()=>{b.textContent='Ещё раз ❤️';b.hidden=false};
+b.onclick=play;
+v.onclick=()=>v.paused?play():v.pause();
+document.onkeydown=e=>{if(e.target!==b&&(e.key===' '||e.key==='Enter')){e.preventDefault();v.onclick()}};
+play()
+</script>
+</body>
+</html>
